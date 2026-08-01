@@ -1,0 +1,143 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "experience": "Expérience",
+    "skills": "Compétences",
+    "projects": "Projets",
+    "education": "Formation",
+    "certifications": "Certifications",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Bonjour, je suis",
+    "title": "Full-Stack Developer (MERN)",
+    "location": "Le Caire, Égypte",
+    "hireMe": "Embauchez-moi",
+    "downloadCV": "Télécharger le CV",
+    "viewPortfolio": "Voir le Portfolio",
+    "available": "Disponible pour des opportunités"
+  },
+  "about": {
+    "title": "À propos de moi",
+    "subtitle": "Résumé professionnel",
+    "summary": "Full-Stack Developer avec une expérience pratique sur la stack MERN, construisant des dashboards d'entreprise, des plateformes SaaS et des applications prêtes pour la production de bout en bout. Compétent en React.js, TypeScript, Node.js, Express et MongoDB, avec de l'expérience dans la conception de REST APIs, systèmes d'authentification et contrôle d'accès basé sur les rôles. À l'aise pour prendre en charge des fonctionnalités de la base de données à l'UI au sein d'équipes Agile."
+  },
+  "experience": {
+    "title": "Expérience",
+    "subtitle": "Mon parcours professionnel dans la construction d'applications de niveau entreprise",
+    "present": "Présent",
+    "jobs": {
+      "simpleway": {
+        "role": "Frontend Developer (Hybrid)",
+        "context": "Plateforme GRC interne",
+        "bullets": [
+          "Construire et maintenir plus de 10 dashboards d'entreprise et modules de workflow pour une plateforme GRC en production avec React et REST APIs.",
+          "Développer plus de 30 composants React évolutifs, intégrant plus de 20 APIs backend pour les fonctionnalités métier essentielles.",
+          "Implémenter le contrôle d'accès basé sur les rôles sur plus de 20 écrans protégés de l'application."
+        ]
+      },
+      "beitelfekra": {
+        "role": "Full Stack Developer (Remote, Part-Time)",
+        "context": "Chevauchement avec SimpleWay",
+        "bullets": [
+          "Architecturé le Freelancer Marketplace (freshlancer.online) — plateforme basée sur les rôles avec abonnements, contrats et messagerie.",
+          "Amélioré le Lighthouse performance score à 95+, optimisant performance, réactivité, SEO et expérience utilisateur.",
+          "Construit et amélioré plus de 25 endpoints RESTful pour l'authentification, la gestion des utilisateurs, les abonnements et les workflows métier."
+        ]
+      },
+      "nasrsoft": {
+        "role": "Frontend Developer (Remote, Part-Time)",
+        "context": "Plateforme entreprise Gold4Cards",
+        "bullets": [
+          "Construit des interfaces React.js responsives sur plus de 15 modules pour Gold4Cards (gold4cards.com), plateforme e-commerce et financière.",
+          "Créé plus de 40 composants React réutilisables et dashboards basés sur les données intégrés aux APIs de paiement et d'inventaire.",
+          "Résolu plus de 30 problèmes de compatibilité UI sur plusieurs applications en production."
+        ]
+      },
+      "armedforces": {
+        "role": "Reserve Officer, Software Developer",
+        "context": "Systèmes de formation de défense aérienne",
+        "bullets": [
+          "Dirigé le développement de simulateurs de formation de défense aérienne basés sur React.js, augmentant l'efficacité d'apprentissage de 60% et réduisant le temps de formation de 50%.",
+          "Livré des UIs interactives 100% responsives sur tous les appareils, augmentant la satisfaction utilisateur de 50%.",
+          "Optimisé les performances système et réduit le temps de chargement UI de 35% par refactorisation et architecture modulaire."
+        ]
+      }
+    }
+  },
+  "skills": {
+    "title": "Compétences techniques",
+    "subtitle": "Technologies et pratiques que j'utilise pour livrer des solutions prêtes pour la production",
+    "categories": {
+      "frontend": {
+        "title": "Front-end",
+        "items": "React.js (Hooks, Context API, Performance Optimization), HTML5, CSS3, Tailwind CSS, Styled Components, MUI, Redux, Zustand, React Query, Axios, WebSocket"
+      },
+      "backend": {
+        "title": "Back-end",
+        "items": "Node.js, Express.js, MongoDB, MySQL, REST APIs, JWT Authentication, Stripe Integration, WebSocket (server-side)"
+      },
+      "languages": {
+        "title": "Languages & Practices",
+        "items": "JavaScript (ES6+), TypeScript, C++, OOP, SOLID Principles, Design Patterns, API Integration, Software Architecture"
+      },
+      "tools": {
+        "title": "Tools",
+        "items": "Git, GitHub, Postman, VS Code, Figma"
+      }
+    }
+  },
+  "projects": {
+    "title": "Projets",
+    "subtitle": "Travail en vedette",
+    "demo": "Démo en direct",
+    "github": "GitHub"
+  },
+  "education": {
+    "title": "Formation",
+    "subtitle": "Fondation académique en informatique",
+    "degree": "B.Sc. Computers and Informatics (Information Technology)",
+    "university": "Zagazig University",
+    "period": "Sep 2019 – Jul 2023",
+    "grade": "Grade: B+ (80.48%)",
+    "project": "Graduation Project: ICU Management App — Excellent"
+  },
+  "certifications": {
+    "title": "Certifications et langues",
+    "subtitle": "Apprentissage continu et communication multilingue",
+    "diploma": "Full Stack Web Development Diploma",
+    "academy": "Route Academy",
+    "period": "Aug 2022 – May 2023",
+    "languagesTitle": "Langues parlées",
+    "languages": "Arabic (Native), English (Advanced), Spanish (Intermediate)"
+  },
+  "contact": {
+    "title": "Me contacter",
+    "subtitle": "Un projet en tête ? Construisons quelque chose d'exceptionnel ensemble.",
+    "connectTitle": "Connectez-vous avec moi",
+    "connectSubtitle": "Contactez-moi via l'un de ces canaux :",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "form": {
+      "name": "Nom",
+      "namePlaceholder": "Votre nom",
+      "email": "E-mail",
+      "emailPlaceholder": "votre.email@example.com",
+      "message": "Message",
+      "messagePlaceholder": "Votre message...",
+      "send": "Envoyer le message",
+      "sending": "Envoi en cours...",
+      "success": "Message envoyé avec succès !"
+    }
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "builtWith": "Construit avec React, Tailwind CSS et Framer Motion"
+  },
+  "common": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "portfolio": "Portfolio"
+  }
+}

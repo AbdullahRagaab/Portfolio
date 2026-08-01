@@ -1,91 +1,86 @@
+import { memo, useMemo } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import SectionHeading from './SectionHeading';
 
-const Skills = () => {
+const categoryIcons = {
+  frontend: (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+    </svg>
+  ),
+  backend: (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+    </svg>
+  ),
+  languages: (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+    </svg>
+  ),
+  tools: (
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+  ),
+};
 
-const skills = [
+const Skills = memo(function Skills() {
+  const { t } = useTranslation();
+  const categories = useMemo(
+    () => ['frontend', 'backend', 'languages', 'tools'],
+    []
+  );
 
-  // New Frontend Skills
-  { name: 'HTML5', icon: '📄', color: 'bg-orange-600' },
-  { name: 'CSS3', icon: '🎨', color: 'bg-blue-600' },
-  { name: 'JavaScript', icon: '⚡', color: 'bg-yellow-500' },
-  { name: 'TypeScript', icon: '🔷', color: 'bg-blue-500' },
-  { name: 'React', icon: '⚛️', color: 'bg-cyan-500' },
-  { name: 'React Query', icon: '🔺', color: 'bg-red-500' },
-  { name: 'Redux', icon: '🟣', color: 'bg-purple-600' },
-  { name: 'Zustand', icon: '🐻', color: 'bg-yellow-600' },
-  { name: 'Supabase', icon: '🟩', color: 'bg-emerald-600' },
-  { name: 'Tailwind CSS', icon: '💨', color: 'bg-teal-500' },
-  { name: 'Flexbox', icon: '📦', color: 'bg-indigo-500' },
-  { name: 'Grid', icon: '🔲', color: 'bg-purple-500' },
-  { name: 'Styled Components', icon: '💅', color: 'bg-pink-500' },
-
-  // Backend Skills
-  { name: 'Node.js', icon: '🟢', color: 'bg-green-600' },
-  { name: 'MongoDB', icon: '🍃', color: 'bg-green-500' },
-  { name: 'Express.js', icon: '🚏', color: 'bg-gray-700' },
-];
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
+    visible: { opacity: 1, transition: { staggerChildren: 0.12 } },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
   };
 
   return (
-    <section id="skills" className="section-container bg-gray-50 dark:bg-gray-800">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-12"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold mb-4">
-          My <span className="text-primary-600 dark:text-primary-400">Skills</span>
-        </h2>
-        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-          Technologies and tools I use to bring ideas to life
-        </p>
-      </motion.div>
+    <section id="skills" className="section-container relative">
+      <SectionHeading
+        subtitle={t('skills.subtitle')}
+        title={t('skills.title')}
+      />
 
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true }}
-        className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto"
+        viewport={{ once: true, margin: '-60px' }}
+        className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto"
       >
-        {skills.map((skill, index) => (
+        {categories.map((key) => (
           <motion.div
-            key={skill.name}
+            key={key}
             variants={itemVariants}
-            whileHover={{ scale: 1.1, y: -5 }}
-            className="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer"
+            whileHover={{ y: -4 }}
+            className="glass-card rounded-2xl p-6 md:p-8 group hover:border-accent/30 transition-all duration-500"
           >
-            <div className="text-5xl mb-4 text-center">{skill.icon}</div>
-            <h3 className="text-center font-semibold text-lg text-gray-800 dark:text-gray-200">
-              {skill.name}
-            </h3>
+            <div className="flex items-center gap-4 mb-5">
+              <div className="p-3 rounded-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                {categoryIcons[key]}
+              </div>
+              <h3 className="text-xl font-display font-bold">
+                {t(`skills.categories.${key}.title`)}
+              </h3>
+            </div>
+            <p className="text-muted leading-relaxed text-sm md:text-base">
+              {t(`skills.categories.${key}.items`)}
+            </p>
           </motion.div>
         ))}
       </motion.div>
     </section>
   );
-};
+});
 
 export default Skills;
-

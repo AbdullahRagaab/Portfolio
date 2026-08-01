@@ -1,127 +1,175 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
-import profilePic from '../../public/abdullahPic.jpg';
+import { useTranslation } from 'react-i18next';
+import { personalInfo } from '../data/personal';
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+  },
+};
 
-const Hero = () => {
+const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+};
+
+const Hero = memo(function Hero() {
+  const { t } = useTranslation();
+
   const handleDownloadCV = () => {
-    const link = document.createElement('a');
-    link.href = '/Abdullah_Ragab_CV.pdf';
-    link.download = 'Abdullah_Ragab_CV.pdf';
-    link.click();
+    window.open(personalInfo.cvPath, '_blank');
   };
-  
+
   const handleHireMe = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const contactItems = [
+    {
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      ),
+      text: personalInfo.location,
+    },
+    {
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg>
+      ),
+      text: personalInfo.phone,
+      href: `tel:${personalInfo.phone.replace(/\s/g, '')}`,
+    },
+    {
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      ),
+      text: personalInfo.email,
+      href: `mailto:${personalInfo.email}`,
+    },
+  ];
+
+  const socialLinks = [
+    { href: personalInfo.github, label: 'GitHub' },
+    { href: personalInfo.linkedin, label: 'LinkedIn' },
+    { href: personalInfo.portfolio, label: 'Portfolio' },
+  ];
+
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center section-container pt-20">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+    <section id="home" className="relative min-h-screen flex items-center section-container pt-24 pb-16">
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center md:text-left"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="text-center lg:text-start order-2 lg:order-1"
         >
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-bold mb-4"
-          >
-            Hi, I'm{' '}
-            <span className="text-primary-600 dark:text-primary-400">
-              Abdullah
+          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm text-accent font-medium mb-6">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-          </motion.h1>
-          
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6 text-gray-600 dark:text-gray-400"
-          >
-            Web Developer (MERN)
-          </motion.h2>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-8 leading-relaxed"
-          >
-            Hi, I’m a MERN Stack Web Developer specializing in building modern, responsive, and user-friendly web applications. I turn ideas into functional digital solutions using MongoDB, Express, React, and Node.js, with clean, efficient code and attention to detail. I’m passionate about creating seamless user experiences and scalable applications that make an impact.
+            {t('hero.available')}
+          </motion.div>
+
+          <motion.p variants={itemVariants} className="text-lg text-muted font-medium mb-2">
+            {t('hero.greeting')}
           </motion.p>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.6 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
-          >
-            <button
-              onClick={handleHireMe}
-              className="btn-primary"
-            >
-              Hire Me
+
+          <motion.h1 variants={itemVariants} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-4 leading-[1.1]">
+            <span className="text-gradient">{personalInfo.name}</span>
+          </motion.h1>
+
+          <motion.h2 variants={itemVariants} className="text-xl md:text-2xl lg:text-3xl font-semibold text-muted mb-8">
+            {t('hero.title')}
+          </motion.h2>
+
+          <motion.div variants={itemVariants} className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
+            {contactItems.map((item) => (
+                item.href ? (
+                  <a
+                    key={item.text}
+                    href={item.href}
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl glass-card text-sm text-muted hover:text-accent hover:border-accent/30 transition-all duration-300"
+                  >
+                    {item.icon}
+                    <span className="ltr-content">{item.text}</span>
+                  </a>
+                ) : (
+                  <span
+                    key={item.text}
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl glass-card text-sm text-muted"
+                  >
+                    {item.icon}
+                    <span className="ltr-content">{item.text}</span>
+                  </span>
+                )
+              ))}
+
+            
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
+            <button onClick={handleHireMe} className="btn-primary group">
+              {t('hero.hireMe')}
+              <svg className="w-4 h-4 ms-2 inline-block group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </button>
-            <button
-              onClick={handleDownloadCV}
-              className="btn-secondary"
-            >
-              Download CV
+            <button onClick={handleDownloadCV} className="btn-secondary">
+              {t('hero.downloadCV')}
             </button>
+          </motion.div>
+
+          <motion.div variants={itemVariants} className="flex gap-3 justify-center lg:justify-start">
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-xl glass-card text-sm font-medium text-muted hover:text-accent hover:border-accent/40 transition-all duration-300 hover:-translate-y-0.5"
+              >
+                {link.label}
+              </a>
+            ))}
           </motion.div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex justify-center md:justify-end"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center lg:justify-end order-1 lg:order-2"
         >
           <div className="relative">
-            <motion.div
-              animate={{
-                scale: [1, 1.05, 1],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-primary-600 dark:border-primary-400 shadow-2xl"
-            >
-              <img src={profilePic}   alt="Abdullah Ragab" className="w-full h-full object-cover"/>
-            </motion.div>
-            <motion.div
-              animate={{
-                rotate: 360,
-              }}
-              transition={{
-                duration: 20,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="absolute -top-4 -right-4 w-24 h-24 border-4 border-primary-300 dark:border-primary-600 rounded-full"
-            />
-            <motion.div
-              animate={{
-                rotate: -360,
-              }}
-              transition={{
-                duration: 15,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="absolute -bottom-4 -left-4 w-16 h-16 border-4 border-primary-400 dark:border-primary-500 rounded-full"
-            />
+            <div className="absolute -inset-4 bg-gradient-to-br from-accent/30 via-purple-500/20 to-cyan-500/20 rounded-full blur-2xl animate-pulse-slow" />
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[22rem] lg:h-[22rem]">
+              <div className="absolute inset-0 rounded-full border-2 border-dashed border-accent/30 animate-spin-slow" />
+              <div className="absolute inset-3 rounded-full overflow-hidden ring-4 ring-accent/20 shadow-2xl shadow-accent/10">
+                <img
+                  src={personalInfo.profileImage}
+                  alt={personalInfo.name}
+                  loading="eager"
+                  width={352}
+                  height={352}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
     </section>
   );
-};
+});
 
 export default Hero;
-

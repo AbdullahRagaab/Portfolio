@@ -1,0 +1,143 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "experience": "Experience",
+    "skills": "Skills",
+    "projects": "Projects",
+    "education": "Education",
+    "certifications": "Certifications",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "title": "Full-Stack Developer (MERN)",
+    "location": "Cairo, Egypt",
+    "hireMe": "Hire Me",
+    "downloadCV": "Download CV",
+    "viewPortfolio": "View Portfolio",
+    "available": "Available for opportunities"
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "Professional Summary",
+    "summary": "Full-Stack Developer with hands-on experience across the MERN stack, building enterprise dashboards, SaaS platforms, and production-ready applications end-to-end. Skilled in React.js, TypeScript, Node.js, Express, and MongoDB, with experience designing REST APIs, authentication systems, and role-based access control. Comfortable owning features from database to UI within Agile teams."
+  },
+  "experience": {
+    "title": "Experience",
+    "subtitle": "My professional journey building enterprise-grade applications",
+    "present": "Present",
+    "jobs": {
+      "simpleway": {
+        "role": "Frontend Developer (Hybrid)",
+        "context": "Internal GRC platform",
+        "bullets": [
+          "Build and maintain 10+ enterprise dashboards and workflow modules for a live GRC platform using React and REST APIs.",
+          "Engineer 30+ scalable React components, integrating 20+ backend APIs for core business features to improve maintainability and reusability.",
+          "Implement role-based access control across 20+ protected application screens."
+        ]
+      },
+      "beitelfekra": {
+        "role": "Full Stack Developer (Remote, Part-Time)",
+        "context": "Overlapped with SimpleWay",
+        "bullets": [
+          "Architected the Freelancer Marketplace (freshlancer.online) — a role-based platform with subscriptions, contracts, and messaging.",
+          "Improved Lighthouse performance score to 95+, boosting performance, responsiveness, SEO, and user experience.",
+          "Built and enhanced 25+ RESTful API endpoints for authentication, user management, subscriptions, and business workflows."
+        ]
+      },
+      "nasrsoft": {
+        "role": "Frontend Developer (Remote, Part-Time)",
+        "context": "Gold4Cards enterprise platform",
+        "bullets": [
+          "Built responsive React.js interfaces across 15+ modules for Gold4Cards (gold4cards.com), an enterprise e-commerce and financial platform.",
+          "Created 40+ reusable React components and data-driven dashboards integrated with payment and inventory APIs.",
+          "Resolved 30+ UI compatibility issues across multiple production applications."
+        ]
+      },
+      "armedforces": {
+        "role": "Reserve Officer, Software Developer",
+        "context": "Air-defense training systems",
+        "bullets": [
+          "Led development of React.js-based air-defense training simulators, boosting learning efficiency by 60% and cutting training time by 50%.",
+          "Delivered interactive, 100% responsive UIs across devices, raising user satisfaction scores by 50%.",
+          "Optimized system performance and cut UI load time by 35% through code refactoring and modular component architecture."
+        ]
+      }
+    }
+  },
+  "skills": {
+    "title": "Technical Skills",
+    "subtitle": "Technologies and practices I use to deliver production-ready solutions",
+    "categories": {
+      "frontend": {
+        "title": "Front-end",
+        "items": "React.js (Hooks, Context API, Performance Optimization), HTML5, CSS3, Tailwind CSS, Styled Components, MUI, Redux, Zustand, React Query, Axios, WebSocket"
+      },
+      "backend": {
+        "title": "Back-end",
+        "items": "Node.js, Express.js, MongoDB, MySQL, REST APIs, JWT Authentication, Stripe Integration, WebSocket (server-side)"
+      },
+      "languages": {
+        "title": "Languages & Practices",
+        "items": "JavaScript (ES6+), TypeScript, C++, OOP, SOLID Principles, Design Patterns, API Integration, Software Architecture"
+      },
+      "tools": {
+        "title": "Tools",
+        "items": "Git, GitHub, Postman, VS Code, Figma"
+      }
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Featured work",
+    "demo": "Live Demo",
+    "github": "GitHub"
+  },
+  "education": {
+    "title": "Education",
+    "subtitle": "Academic foundation in computer science",
+    "degree": "B.Sc. Computers and Informatics (Information Technology)",
+    "university": "Zagazig University",
+    "period": "Sep 2019 – Jul 2023",
+    "grade": "Grade: B+ (80.48%)",
+    "project": "Graduation Project: ICU Management App — Excellent"
+  },
+  "certifications": {
+    "title": "Certifications & Languages",
+    "subtitle": "Continuous learning and multilingual communication",
+    "diploma": "Full Stack Web Development Diploma",
+    "academy": "Route Academy",
+    "period": "Aug 2022 – May 2023",
+    "languagesTitle": "Languages spoken",
+    "languages": "Arabic (Native), English (Advanced), Spanish (Intermediate)"
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "subtitle": "Have a project in mind? Let's build something exceptional together.",
+    "connectTitle": "Connect With Me",
+    "connectSubtitle": "Reach out through any of these channels:",
+    "phone": "Phone",
+    "email": "Email",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your Name",
+      "email": "Email",
+      "emailPlaceholder": "your.email@example.com",
+      "message": "Message",
+      "messagePlaceholder": "Your message...",
+      "send": "Send Message",
+      "sending": "Sending...",
+      "success": "Message sent successfully!"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "builtWith": "Built with React, Tailwind CSS & Framer Motion"
+  },
+  "common": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "portfolio": "Portfolio"
+  }
+}
