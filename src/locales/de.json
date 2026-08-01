@@ -88,6 +88,12 @@
       }
     }
   },
+  "projects": {
+    "title": "Projekte",
+    "subtitle": "Ausgewählte Arbeiten",
+    "demo": "Live-Demo",
+    "github": "GitHub"
+  },
   "education": {
     "title": "Ausbildung",
     "subtitle": "Akademische Grundlage in Informatik",

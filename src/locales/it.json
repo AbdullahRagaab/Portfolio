@@ -88,6 +88,12 @@
       }
     }
   },
+  "projects": {
+    "title": "Progetti",
+    "subtitle": "Lavoro in evidenza",
+    "demo": "Demo dal vivo",
+    "github": "GitHub"
+  },
   "education": {
     "title": "Formazione",
     "subtitle": "Fondamento accademico in informatica",

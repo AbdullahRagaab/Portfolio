@@ -88,6 +88,12 @@
       }
     }
   },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Featured work",
+    "demo": "Live Demo",
+    "github": "GitHub"
+  },
   "education": {
     "title": "Education",
     "subtitle": "Academic foundation in computer science",

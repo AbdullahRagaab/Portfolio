@@ -88,6 +88,12 @@
       }
     }
   },
+  "projects": {
+    "title": "المشاريع",
+    "subtitle": "أعمال مميزة",
+    "demo": "معاينة حية",
+    "github": "GitHub"
+  },
   "education": {
     "title": "التعليم",
     "subtitle": "الأساس الأكاديمي في علوم الحاسب",

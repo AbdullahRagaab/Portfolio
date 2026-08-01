@@ -88,6 +88,12 @@
       }
     }
   },
+  "projects": {
+    "title": "Proyectos",
+    "subtitle": "Trabajo destacado",
+    "demo": "Demo en vivo",
+    "github": "GitHub"
+  },
   "education": {
     "title": "Educación",
     "subtitle": "Formación académica en informática",
