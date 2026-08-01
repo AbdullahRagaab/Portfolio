@@ -1,0 +1,137 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "about": "نبذة",
+    "experience": "الخبرة",
+    "skills": "المهارات",
+    "projects": "المشاريع",
+    "education": "التعليم",
+    "certifications": "الشهادات",
+    "contact": "تواصل"
+  },
+  "hero": {
+    "greeting": "مرحباً، أنا",
+    "title": "مطور Full-Stack (MERN)",
+    "location": "القاهرة، مصر",
+    "hireMe": "وظّفني",
+    "downloadCV": "تحميل السيرة الذاتية",
+    "viewPortfolio": "عرض Portfolio",
+    "available": "متاح للفرص"
+  },
+  "about": {
+    "title": "نبذة عني",
+    "subtitle": "الملخص المهني",
+    "summary": "مطور Full-Stack بخبرة عملية في MERN stack، أبني لوحات تحكم مؤسسية ومنصات SaaS وتطبيقات جاهزة للإنتاج من البداية للنهاية. ماهر في React.js و TypeScript و Node.js و Express و MongoDB، مع خبرة في تصميم REST APIs وأنظمة المصادقة والتحكم في الوصول حسب الأدوار. أتحمل مسؤولية الميزات من قاعدة البيانات إلى واجهة المستخدم ضمن فرق Agile."
+  },
+  "experience": {
+    "title": "الخبرة",
+    "subtitle": "رحلتي المهنية في بناء تطبيقات على مستوى المؤسسات",
+    "present": "حتى الآن",
+    "jobs": {
+      "simpleway": {
+        "role": "Frontend Developer (Hybrid)",
+        "context": "منصة GRC داخلية",
+        "bullets": [
+          "بناء وصيانة أكثر من 10 لوحات تحكم مؤسسية ووحدات سير عمل لمنصة GRC حية باستخدام React و REST APIs.",
+          "تطوير أكثر من 30 مكون React قابل للتوسع، مع دمج أكثر من 20 API للميزات الأساسية لتحسين قابلية الصيانة وإعادة الاستخدام.",
+          "تطبيق التحكم في الوصول حسب الأدوار عبر أكثر من 20 شاشة محمية في التطبيق."
+        ]
+      },
+      "beitelfekra": {
+        "role": "Full Stack Developer (Remote, Part-Time)",
+        "context": "تداخل مع SimpleWay",
+        "bullets": [
+          "تصميم Freelancer Marketplace (freshlancer.online) — منصة حسب الأدوار مع اشتراكات وعقود ومراسلة.",
+          "رفع Lighthouse performance score إلى 95+، مع تحسين الأداء والاستجابة وSEO وتجربة المستخدم.",
+          "بناء وتحسين أكثر من 25 RESTful API endpoint للمصادقة وإدارة المستخدمين والاشتراكات وسير العمل."
+        ]
+      },
+      "nasrsoft": {
+        "role": "Frontend Developer (Remote, Part-Time)",
+        "context": "منصة Gold4Cards المؤسسية",
+        "bullets": [
+          "بناء واجهات React.js متجاوبة عبر أكثر من 15 وحدة لـ Gold4Cards (gold4cards.com)، منصة تجارة إلكترونية ومالية.",
+          "إنشاء أكثر من 40 مكون React قابل لإعادة الاستخدام ولوحات تحكم مدعومة بالبيانات مع APIs للدفع والمخزون.",
+          "حل أكثر من 30 مشكلة توافق واجهة المستخدم عبر تطبيقات إنتاج متعددة."
+        ]
+      },
+      "armedforces": {
+        "role": "Reserve Officer, Software Developer",
+        "context": "أنظمة تدريب الدفاع الجوي",
+        "bullets": [
+          "قيادة تطوير محاكيات تدريب الدفاع الجوي بـ React.js، برفع كفاءة التعلم 60% وتقليل وقت التدريب 50%.",
+          "تسليم واجهات تفاعلية متجاوبة 100% عبر الأجهزة، برفع رضا المستخدمين 50%.",
+          "تحسين أداء النظام وتقليل وقت تحميل الواجهة 35% عبر إعادة هيكلة الكود وبنية مكونات معيارية."
+        ]
+      }
+    }
+  },
+  "skills": {
+    "title": "المهارات التقنية",
+    "subtitle": "التقنيات والممارسات التي أستخدمها لتقديم حلول جاهزة للإنتاج",
+    "categories": {
+      "frontend": {
+        "title": "Front-end",
+        "items": "React.js (Hooks, Context API, Performance Optimization), HTML5, CSS3, Tailwind CSS, Styled Components, MUI, Redux, Zustand, React Query, Axios, WebSocket"
+      },
+      "backend": {
+        "title": "Back-end",
+        "items": "Node.js, Express.js, MongoDB, MySQL, REST APIs, JWT Authentication, Stripe Integration, WebSocket (server-side)"
+      },
+      "languages": {
+        "title": "Languages & Practices",
+        "items": "JavaScript (ES6+), TypeScript, C++, OOP, SOLID Principles, Design Patterns, API Integration, Software Architecture"
+      },
+      "tools": {
+        "title": "Tools",
+        "items": "Git, GitHub, Postman, VS Code, Figma"
+      }
+    }
+  },
+  "education": {
+    "title": "التعليم",
+    "subtitle": "الأساس الأكاديمي في علوم الحاسب",
+    "degree": "B.Sc. Computers and Informatics (Information Technology)",
+    "university": "Zagazig University",
+    "period": "Sep 2019 – Jul 2023",
+    "grade": "Grade: B+ (80.48%)",
+    "project": "Graduation Project: ICU Management App — Excellent"
+  },
+  "certifications": {
+    "title": "الشهادات واللغات",
+    "subtitle": "التعلم المستمر والتواصل متعدد اللغات",
+    "diploma": "Full Stack Web Development Diploma",
+    "academy": "Route Academy",
+    "period": "Aug 2022 – May 2023",
+    "languagesTitle": "اللغات",
+    "languages": "Arabic (Native), English (Advanced), Spanish (Intermediate)"
+  },
+  "contact": {
+    "title": "تواصل معي",
+    "subtitle": "لديك مشروع؟ لنبني شيئاً استثنائياً معاً.",
+    "connectTitle": "تواصل معي",
+    "connectSubtitle": "تواصل عبر أي من هذه القنوات:",
+    "phone": "الهاتف",
+    "email": "البريد الإلكتروني",
+    "form": {
+      "name": "الاسم",
+      "namePlaceholder": "اسمك",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "your.email@example.com",
+      "message": "الرسالة",
+      "messagePlaceholder": "رسالتك...",
+      "send": "إرسال الرسالة",
+      "sending": "جاري الإرسال...",
+      "success": "تم إرسال الرسالة بنجاح!"
+    }
+  },
+  "footer": {
+    "rights": "جميع الحقوق محفوظة.",
+    "builtWith": "مبني بـ React و Tailwind CSS و Framer Motion"
+  },
+  "common": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "portfolio": "Portfolio"
+  }
+}
