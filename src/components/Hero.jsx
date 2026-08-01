@@ -94,22 +94,27 @@ const Hero = memo(function Hero() {
 
           <motion.div variants={itemVariants} className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
             {contactItems.map((item) => (
-              item.href ? (
-                <a
-                  key={item.text}
-                  href={item.href}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl glass-card text-sm text-muted hover:text-accent hover:border-accent/30 transition-all duration-300"
-                >
-                  {item.icon}
-                  <span>{item.text}</span>
-                </a>
-              ) : (
-                <span key={item.text} className="flex items-center gap-2 px-3 py-2 rounded-xl glass-card text-sm text-muted">
-                  {item.icon}
-                  {item.text}
-                </span>
-              )
-            ))}
+                item.href ? (
+                  <a
+                    key={item.text}
+                    href={item.href}
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl glass-card text-sm text-muted hover:text-accent hover:border-accent/30 transition-all duration-300"
+                  >
+                    {item.icon}
+                    <span className="ltr-content">{item.text}</span>
+                  </a>
+                ) : (
+                  <span
+                    key={item.text}
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl glass-card text-sm text-muted"
+                  >
+                    {item.icon}
+                    <span className="ltr-content">{item.text}</span>
+                  </span>
+                )
+              ))}
+
+            
           </motion.div>
 
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">

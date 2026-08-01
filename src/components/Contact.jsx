@@ -174,7 +174,7 @@ const Contact = memo(function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-muted">{link.name}</p>
-                  <p className="font-medium text-foreground">{link.value}</p>
+                  <p className="font-medium text-foreground ltr-content">{link.value}</p>
                 </div>
               </motion.a>
             ))}
