@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { personalInfo } from '../data/personal';
 import HeroStatic from './hero3d/HeroStatic';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 
 // The 3D room is its own chunk: the hero paints instantly with the static
 // version and swaps to the scene once three.js has loaded.
@@ -23,6 +24,7 @@ const itemVariants = {
 
 const Hero = memo(function Hero({ darkMode = false }) {
   const { t } = useTranslation();
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   const handleDownloadCV = () => {
     window.open(personalInfo.cvPath, '_blank');
@@ -71,9 +73,11 @@ const Hero = memo(function Hero({ darkMode = false }) {
   return (
     <section id="home" className="relative flex min-h-screen items-center overflow-hidden">
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
-        <Suspense fallback={<HeroStatic darkMode={darkMode} variant="desktop" />}>
-          <HeroScene darkMode={darkMode} variant="desktop" />
-        </Suspense>
+        {isDesktop && (
+          <Suspense fallback={<HeroStatic darkMode={darkMode} variant="desktop" />}>
+            <HeroScene darkMode={darkMode} variant="desktop" />
+          </Suspense>
+        )}
       </div>
 
       <div
@@ -84,9 +88,11 @@ const Hero = memo(function Hero({ darkMode = false }) {
       <div className="section-container relative z-10 w-full pt-24 pb-14 md:pb-16">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="relative order-1 h-[28vh] min-h-[190px] w-full overflow-hidden sm:h-[34vh] lg:hidden">
-            <Suspense fallback={<HeroStatic darkMode={darkMode} variant="mobile" />}>
-              <HeroScene darkMode={darkMode} variant="mobile" />
-            </Suspense>
+            {!isDesktop && (
+              <Suspense fallback={<HeroStatic darkMode={darkMode} variant="mobile" />}>
+                <HeroScene darkMode={darkMode} variant="mobile" />
+              </Suspense>
+            )}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface to-transparent dark:from-surface-dark" />
           </div>
 

@@ -5,7 +5,7 @@ import HeroStatic from './HeroStatic';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
-const FALLBACK_FPS = 24;
+const FALLBACK_FPS = 18;
 
 function hasWebGL() {
   try {
@@ -22,7 +22,7 @@ function hasWebGL() {
 // Runs for a few seconds after the first frame and reports a frame rate the
 // hero can act on, so a weak device drops to the static hero instead of a
 // stuttering scene.
-function PerfProbe({ onLowFps, windowMs = 3500 }) {
+function PerfProbe({ onLowFps, windowMs = 4000 }) {
   const frames = useRef(0);
   const elapsed = useRef(0);
   const done = useRef(false);
