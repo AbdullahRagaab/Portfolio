@@ -2,9 +2,7 @@ import { useState, useEffect, Suspense, lazy, memo } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
-import { useThrottledMouse } from './hooks/useThrottledMouse';
 
-const AnimatedBackground3D = lazy(() => import('./components/AnimatedBackground3D'));
 const About = lazy(() => import('./components/About'));
 const Experience = lazy(() => import('./components/Experience'));
 const Skills = lazy(() => import('./components/Skills'));
@@ -22,8 +20,6 @@ function App() {
     const saved = localStorage.getItem('darkMode');
     return saved ? JSON.parse(saved) : false;
   });
-  const [bgReady, setBgReady] = useState(false);
-  const mouse = useThrottledMouse(32);
 
   useEffect(() => {
     if (darkMode) {
@@ -34,23 +30,14 @@ function App() {
     localStorage.setItem('darkMode', JSON.stringify(darkMode));
   }, [darkMode]);
 
-  useEffect(() => {
-    const timer = requestAnimationFrame(() => setBgReady(true));
-    return () => cancelAnimationFrame(timer);
-  }, []);
-
   const toggleDarkMode = () => setDarkMode((prev) => !prev);
 
   return (
     <div className="min-h-screen relative">
-      {bgReady && (
-        <Suspense fallback={null}>
-          <AnimatedBackground3D mouse={mouse} intensity="full" />
-        </Suspense>
-      )}
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-mesh opacity-30 dark:opacity-20" aria-hidden="true" />
 
       <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-      <Hero />
+      <Hero darkMode={darkMode} />
 
       <Suspense fallback={<SectionFallback />}>
         <About />

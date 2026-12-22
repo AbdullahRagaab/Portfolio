@@ -1,7 +1,12 @@
-import { memo } from 'react';
+import { Suspense, lazy, memo } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { personalInfo } from '../data/personal';
+import HeroStatic from './hero3d/HeroStatic';
+
+// The 3D room is its own chunk: the hero paints instantly with the static
+// version and swaps to the scene once three.js has loaded.
+const HeroScene = lazy(() => import('./hero3d/HeroScene'));
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -16,7 +21,7 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const Hero = memo(function Hero() {
+const Hero = memo(function Hero({ darkMode = false }) {
   const { t } = useTranslation();
 
   const handleDownloadCV = () => {
@@ -64,36 +69,55 @@ const Hero = memo(function Hero() {
   ];
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center section-container pt-24 pb-16">
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="text-center lg:text-start order-2 lg:order-1"
-        >
-          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm text-accent font-medium mb-6">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            {t('hero.available')}
-          </motion.div>
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 hidden lg:block">
+        <Suspense fallback={<HeroStatic darkMode={darkMode} variant="desktop" />}>
+          <HeroScene darkMode={darkMode} variant="desktop" />
+        </Suspense>
+      </div>
 
-          <motion.p variants={itemVariants} className="text-lg text-muted font-medium mb-2">
-            {t('hero.greeting')}
-          </motion.p>
+      <div
+        className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_at_62%_42%,transparent_42%,rgba(248,249,252,0.55)_100%)] dark:bg-[radial-gradient(ellipse_at_62%_42%,transparent_36%,rgba(10,10,18,0.8)_100%)] lg:block"
+        aria-hidden="true"
+      />
 
-          <motion.h1 variants={itemVariants} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-4 leading-[1.1]">
-            <span className="text-gradient">{personalInfo.name}</span>
-          </motion.h1>
+      <div className="section-container relative z-10 w-full pt-24 pb-14 md:pb-16">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="relative order-1 h-[28vh] min-h-[190px] w-full overflow-hidden sm:h-[34vh] lg:hidden">
+            <Suspense fallback={<HeroStatic darkMode={darkMode} variant="mobile" />}>
+              <HeroScene darkMode={darkMode} variant="mobile" />
+            </Suspense>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface to-transparent dark:from-surface-dark" />
+          </div>
 
-          <motion.h2 variants={itemVariants} className="text-xl md:text-2xl lg:text-3xl font-semibold text-muted mb-8">
-            {t('hero.title')}
-          </motion.h2>
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="order-2 text-center lg:order-1 lg:text-start"
+          >
+            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm text-accent font-medium mb-6">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              {t('hero.available')}
+            </motion.div>
 
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
-            {contactItems.map((item) => (
+            <motion.p variants={itemVariants} className="text-lg text-muted font-medium mb-2">
+              {t('hero.greeting')}
+            </motion.p>
+
+            <motion.h1 variants={itemVariants} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-4 leading-[1.1]">
+              <span className="text-gradient">{personalInfo.name}</span>
+            </motion.h1>
+
+            <motion.h2 variants={itemVariants} className="text-xl md:text-2xl lg:text-3xl font-semibold text-muted mb-8">
+              {t('hero.title')}
+            </motion.h2>
+
+            <motion.div variants={itemVariants} className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
+              {contactItems.map((item) => (
                 item.href ? (
                   <a
                     key={item.text}
@@ -113,60 +137,37 @@ const Hero = memo(function Hero() {
                   </span>
                 )
               ))}
+            </motion.div>
 
-            
+            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
+              <button onClick={handleHireMe} className="btn-primary group">
+                {t('hero.hireMe')}
+                <svg className="w-4 h-4 ms-2 inline-block group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+              <button onClick={handleDownloadCV} className="btn-secondary">
+                {t('hero.downloadCV')}
+              </button>
+            </motion.div>
+
+            <motion.div variants={itemVariants} className="flex gap-3 justify-center lg:justify-start">
+              {socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl glass-card text-sm font-medium text-muted hover:text-accent hover:border-accent/40 transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </motion.div>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
-            <button onClick={handleHireMe} className="btn-primary group">
-              {t('hero.hireMe')}
-              <svg className="w-4 h-4 ms-2 inline-block group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </button>
-            <button onClick={handleDownloadCV} className="btn-secondary">
-              {t('hero.downloadCV')}
-            </button>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="flex gap-3 justify-center lg:justify-start">
-            {socialLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl glass-card text-sm font-medium text-muted hover:text-accent hover:border-accent/40 transition-all duration-300 hover:-translate-y-0.5"
-              >
-                {link.label}
-              </a>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="flex justify-center lg:justify-end order-1 lg:order-2"
-        >
-          <div className="relative">
-            <div className="absolute -inset-4 bg-gradient-to-br from-accent/30 via-purple-500/20 to-cyan-500/20 rounded-full blur-2xl animate-pulse-slow" />
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[22rem] lg:h-[22rem]">
-              <div className="absolute inset-0 rounded-full border-2 border-dashed border-accent/30 animate-spin-slow" />
-              <div className="absolute inset-3 rounded-full overflow-hidden ring-4 ring-accent/20 shadow-2xl shadow-accent/10">
-                <img
-                  src={personalInfo.profileImage}
-                  alt={personalInfo.name}
-                  loading="eager"
-                  width={352}
-                  height={352}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </motion.div>
+          <div className="order-2 hidden lg:block" aria-hidden="true" />
+        </div>
       </div>
     </section>
   );
