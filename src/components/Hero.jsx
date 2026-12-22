@@ -1,23 +1,18 @@
 import { memo } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { personalInfo } from '../data/personal';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
-};
+const EASE_OUT = [0.22, 1, 0.36, 1];
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};
+// one clean entrance: both halves travel in from their own side with a little
+// perspective, then the page is completely still
+const spring = { type: 'spring', stiffness: 22, damping: 8.5, mass: 1 };
 
 const Hero = memo(function Hero() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const reduce = useReducedMotion();
+  const dir = i18n.dir() === 'rtl' ? -1 : 1;
 
   const handleDownloadCV = () => {
     window.open(personalInfo.cvPath, '_blank');
@@ -27,35 +22,21 @@ const Hero = memo(function Hero() {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const contactItems = [
-    {
-      icon: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      ),
-      text: personalInfo.location,
-    },
-    {
-      icon: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-        </svg>
-      ),
-      text: personalInfo.phone,
-      href: `tel:${personalInfo.phone.replace(/\s/g, '')}`,
-    },
-    {
-      icon: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      ),
-      text: personalInfo.email,
-      href: `mailto:${personalInfo.email}`,
-    },
-  ];
+  const textSide = reduce
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.01 } }
+    : {
+        initial: { opacity: 0, x: `${-13 * dir}%`, z: -320, rotateY: 12 * dir },
+        animate: { opacity: 1, x: '0%', z: 0, rotateY: 0 },
+        transition: spring,
+      };
+
+  const portraitSide = reduce
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.01 } }
+    : {
+        initial: { opacity: 0, x: `${13 * dir}%`, z: -320, rotateY: -12 * dir },
+        animate: { opacity: 1, x: '0%', z: 0, rotateY: 0 },
+        transition: spring,
+      };
 
   const socialLinks = [
     { href: personalInfo.github, label: 'GitHub' },
@@ -64,109 +45,130 @@ const Hero = memo(function Hero() {
   ];
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center section-container pt-24 pb-16">
-      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="text-center lg:text-start order-2 lg:order-1"
-        >
-          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm text-accent font-medium mb-6">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            {t('hero.available')}
-          </motion.div>
-
-          <motion.p variants={itemVariants} className="text-lg text-muted font-medium mb-2">
-            {t('hero.greeting')}
-          </motion.p>
-
-          <motion.h1 variants={itemVariants} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-4 leading-[1.1]">
-            <span className="text-gradient">{personalInfo.name}</span>
-          </motion.h1>
-
-          <motion.h2 variants={itemVariants} className="text-xl md:text-2xl lg:text-3xl font-semibold text-muted mb-8">
-            {t('hero.title')}
-          </motion.h2>
-
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
-            {contactItems.map((item) => (
-                item.href ? (
-                  <a
-                    key={item.text}
-                    href={item.href}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl glass-card text-sm text-muted hover:text-accent hover:border-accent/30 transition-all duration-300"
-                  >
-                    {item.icon}
-                    <span className="ltr-content">{item.text}</span>
-                  </a>
-                ) : (
-                  <span
-                    key={item.text}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl glass-card text-sm text-muted"
-                  >
-                    {item.icon}
-                    <span className="ltr-content">{item.text}</span>
-                  </span>
-                )
-              ))}
-
-            
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
-            <button onClick={handleHireMe} className="btn-primary group">
-              {t('hero.hireMe')}
-              <svg className="w-4 h-4 ms-2 inline-block group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </button>
-            <button onClick={handleDownloadCV} className="btn-secondary">
-              {t('hero.downloadCV')}
-            </button>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="flex gap-3 justify-center lg:justify-start">
-            {socialLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl glass-card text-sm font-medium text-muted hover:text-accent hover:border-accent/40 transition-all duration-300 hover:-translate-y-0.5"
+    <section id="home" className="relative min-h-screen overflow-hidden bg-surface dark:bg-surface-dark pt-16 md:pt-[4.5rem]">
+      <div className="hero-stage">
+        <div className="grid lg:grid-cols-[1.07fr_0.93fr] min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-4.5rem)]">
+          {/* ── text half ── */}
+          <motion.div
+            {...textSide}
+            className="relative z-10 order-2 lg:order-1 min-w-0 flex items-center px-6 sm:px-10 lg:px-12 xl:px-16 pt-8 pb-10 lg:py-16"
+          >
+            <div className="w-full max-w-xl mx-auto lg:mx-0">
+              <motion.div
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={reduce ? { duration: 0.01 } : { duration: 0.7, delay: 0.24, ease: EASE_OUT }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-sm text-accent font-medium mb-6"
               >
-                {link.label}
-              </a>
-            ))}
-          </motion.div>
-        </motion.div>
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
+                {t('hero.available')}
+              </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="flex justify-center lg:justify-end order-1 lg:order-2"
-        >
-          <div className="relative">
-            <div className="absolute -inset-4 bg-gradient-to-br from-accent/30 via-purple-500/20 to-cyan-500/20 rounded-full blur-2xl animate-pulse-slow" />
-            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[22rem] lg:h-[22rem]">
-              <div className="absolute inset-0 rounded-full border-2 border-dashed border-accent/30 animate-spin-slow" />
-              <div className="absolute inset-3 rounded-full overflow-hidden ring-4 ring-accent/20 shadow-2xl shadow-accent/10">
-                <img
-                  src={personalInfo.profileImage}
-                  alt={personalInfo.name}
-                  loading="eager"
-                  width={352}
-                  height={352}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <motion.p
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={reduce ? { duration: 0.01 } : { duration: 0.7, delay: 0.28, ease: EASE_OUT }}
+                className="text-sm uppercase tracking-[0.22em] text-muted font-semibold mb-3"
+              >
+                {t('hero.greeting')}
+              </motion.p>
+
+              <motion.h1
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 26 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={reduce ? { duration: 0.01 } : { duration: 0.85, delay: 0.3, ease: EASE_OUT }}
+                className="font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-[clamp(2.4rem,4.7vw,4.5rem)] mb-4"
+              >
+                <span className="block text-slate-900 dark:text-slate-50">{personalInfo.name.split(' ').slice(0, 2).join(' ')}</span>
+                <span className="block text-accent">{personalInfo.name.split(' ').slice(2).join(' ')}</span>
+              </motion.h1>
+
+              <motion.h2
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={reduce ? { duration: 0.01 } : { duration: 0.75, delay: 0.34, ease: EASE_OUT }}
+                className="text-lg md:text-xl text-muted font-medium mb-7"
+              >
+                {t('hero.title')}
+              </motion.h2>
+
+              <motion.div
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={reduce ? { duration: 0.01 } : { duration: 0.75, delay: 0.38, ease: EASE_OUT }}
+                className="flex flex-wrap gap-3 mb-6"
+              >
+                <button onClick={handleHireMe} className="btn-primary group">
+                  {t('hero.hireMe')}
+                  <svg
+                    className="w-4 h-4 ms-2 inline-block group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </button>
+                <button onClick={handleDownloadCV} className="btn-secondary">
+                  {t('hero.downloadCV')}
+                </button>
+              </motion.div>
+
+              <motion.div
+                initial={reduce ? { opacity: 0 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={reduce ? { duration: 0.01 } : { duration: 0.8, delay: 0.46 }}
+                className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-muted"
+              >
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-accent transition-colors duration-300"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+                <span className="hidden sm:inline text-muted/60">·</span>
+                <span className="hidden sm:inline">
+                  <a href={`mailto:${personalInfo.email}`} className="hover:text-accent transition-colors duration-300 ltr-content">
+                    {personalInfo.email}
+                  </a>
+                </span>
+              </motion.div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+
+          {/* ── portrait half ── */}
+          <motion.div
+            {...portraitSide}
+            className="hero-panel order-1 lg:order-2 relative overflow-hidden h-[42vh] min-h-[300px] lg:h-auto lg:min-h-0"
+          >
+            <div className="hero-field" aria-hidden="true" />
+            <div className="hero-glow" aria-hidden="true" />
+            <div className="hero-ring" aria-hidden="true" />
+
+            <motion.img
+              src="/hero-portrait.webp"
+              alt={personalInfo.name}
+              width={850}
+              height={1600}
+              fetchpriority="high"
+              initial={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.06 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={reduce ? { duration: 0.01 } : { duration: 1.1, delay: 0.1, ease: EASE_OUT }}
+              className="hero-portrait"
+            />
+
+            <div className="hero-seat" aria-hidden="true" />
+            <div className="hero-grain" aria-hidden="true" />
+          </motion.div>
+        </div>
       </div>
     </section>
   );
